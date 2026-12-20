@@ -1,0 +1,6 @@
+/* Equipment Inventory page. */
+
+.equipment-inventory-actions {
+  display: flex;
+  gap: 8px;
+}

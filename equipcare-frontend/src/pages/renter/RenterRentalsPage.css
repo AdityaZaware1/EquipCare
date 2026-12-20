@@ -1,0 +1,8 @@
+/* My Rental History page (external renter). Up to five buttons per row: wrap them into a compact block
+   so the other columns keep their width. */
+
+.renter-rentals-actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  max-width: 250px;
+}

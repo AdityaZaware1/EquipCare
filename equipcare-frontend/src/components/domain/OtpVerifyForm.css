@@ -1,0 +1,22 @@
+/* OTP box of the logistics tracking drawer (components/domain/OtpVerifyForm.jsx). */
+
+.otp-verify-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.otp-verify-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Same look as the prototype: wide letter spacing and bold digits. */
+.otp-verify-input {
+  max-width: 210px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}

@@ -1,0 +1,21 @@
+/* Delivery legs of one rental (components/domain/RentalDeliveryLegs.jsx). */
+
+.rental-delivery-legs {
+  display: grid;
+  gap: 18px;
+}
+
+.rental-delivery-leg {
+  display: grid;
+  gap: 10px;
+}
+
+.rental-delivery-leg + .rental-delivery-leg {
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+}
+
+.rental-delivery-leg-title {
+  margin: 0;
+  font-size: 14px;
+}

@@ -1,0 +1,78 @@
+# =====================================================================
+# api-gateway settings
+# Values like ${FRONTEND_ORIGIN:http://localhost:5173} mean:
+#   "use the environment variable FRONTEND_ORIGIN if it is set, otherwise http://localhost:5173".
+# Phase 8: routes use lb://<service-name>. "lb" = load balancer: the gateway asks Eureka
+# for the address of that service, so no ports of the services are written here.
+# =====================================================================
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          # ---- Which URL goes to which service ----
+          routes:
+            - id: auth-service
+              uri: lb://auth-service
+              predicates:
+                - Path=/api/auth/**
+            - id: org-service
+              uri: lb://org-service
+              predicates:
+                - Path=/api/org/**
+            - id: inventory-service
+              uri: lb://inventory-service
+              predicates:
+                - Path=/api/inventory/**
+            - id: maintenance-service
+              uri: lb://maintenance-service
+              predicates:
+                - Path=/api/maintenance/**
+            - id: logistics-service
+              uri: lb://logistics-service
+              predicates:
+                - Path=/api/logistics/**
+            - id: rental-service
+              uri: lb://rental-service
+              predicates:
+                - Path=/api/rental/**
+
+          # If a service ever adds its own CORS headers too, keep only one copy
+          # (browsers reject a response with two Access-Control-Allow-Origin headers).
+          default-filters:
+            - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_FIRST
+
+          # ---- CORS: which websites (origins) may call the API from the browser ----
+          # Configured ONLY here. The services themselves do not add CORS headers.
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173}
+                allowed-methods: GET, POST, PUT, PATCH, DELETE, OPTIONS
+                allowed-headers: "*"
+                # How long (seconds) the browser may remember the answer to the OPTIONS "preflight" check
+                max-age: 3600
+
+# ---- Phase 8: Eureka service discovery ----
+# The gateway registers itself and reads the address list of the services from Eureka.
+# If Eureka is not up yet, the gateway keeps running and retries in the background.
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    # Ask Eureka for the newest address list every 5 seconds (default 30).
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

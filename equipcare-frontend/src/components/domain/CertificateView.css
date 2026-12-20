@@ -1,0 +1,87 @@
+/* Printable certificate (components/domain/CertificateView.jsx). */
+
+.certificate-view {
+  display: grid;
+  gap: 14px;
+}
+
+.certificate-view-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--teal-600);
+}
+
+.certificate-view-issuer {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal-700);
+}
+
+.certificate-view-heading {
+  margin: 4px 0 0;
+  font-size: 20px;
+  color: var(--navy-800);
+}
+
+.certificate-view-number {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy-800);
+}
+
+.certificate-view-notes {
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.certificate-view-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+}
+
+.certificate-view-signature-line {
+  width: 200px;
+  border-bottom: 1px solid var(--slate-500);
+  margin-bottom: 4px;
+}
+
+/* When printing, show ONLY the certificate: hide everything else on the page. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .certificate-view,
+  .certificate-view * {
+    visibility: visible;
+  }
+
+  .certificate-view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px;
+  }
+
+  .certificate-view-actions {
+    display: none;
+  }
+
+  /* The certificate sits inside a scrolling modal: let it grow so nothing is cut off on paper. */
+  .modal-backdrop,
+  .app-modal,
+  .modal-body {
+    position: static;
+    overflow: visible;
+    max-height: none;
+  }
+}

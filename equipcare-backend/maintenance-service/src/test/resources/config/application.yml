@@ -1,0 +1,8 @@
+# Test-only settings. Spring Boot reads this file ON TOP OF src/main/resources/application.yml
+# (files in a "config" folder win), so only the values below change during tests.
+
+# Phase 8: the tests never start Eureka. Without this the Eureka client would try to
+# register on localhost:8761 during every test. The Feign clients are mocked in the tests.
+eureka:
+  client:
+    enabled: false

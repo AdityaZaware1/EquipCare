@@ -1,0 +1,144 @@
+/* Styles shared by the Sign In and Sign Up pages.
+   Ported from EquipCare_Updated/login.css (the demo-account button styles were left out on purpose).
+   All class names start with "auth-". */
+
+.auth-view {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e6f2f5 100%);
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* ---------- Left dark-blue panel ---------- */
+.auth-brand-panel {
+  background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 65%, #123e54 100%);
+  color: #f8fafc;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.auth-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.auth-brand-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: rgba(13, 148, 136, 0.22);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  color: #5eead4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.auth-brand-title {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  font-weight: 800;
+}
+
+.auth-brand-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.auth-principle-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.auth-principle-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #5eead4;
+  margin-bottom: 8px;
+}
+
+.auth-principle-text {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: #e2e8f0;
+}
+
+.auth-principle-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #cbd5e1;
+  font-size: 12.5px;
+  display: grid;
+  gap: 6px;
+}
+
+.auth-panel-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Right form panel ---------- */
+.auth-form-panel {
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+}
+
+.auth-card {
+  width: 100%;
+}
+
+.auth-card h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  color: var(--navy-800);
+}
+
+.auth-form-panel .form-stack {
+  margin-top: 18px;
+}
+
+.auth-success-banner {
+  margin-top: 14px;
+}
+
+.auth-footer-text {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.auth-footer-text a {
+  color: var(--teal-600);
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .auth-container {
+    grid-template-columns: 1fr;
+  }
+}

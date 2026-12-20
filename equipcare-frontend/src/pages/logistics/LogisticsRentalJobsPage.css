@@ -1,0 +1,11 @@
+/* Rental Deliveries & Pickups page (logistics) and its job summary. */
+
+.logistics-rental-jobs-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.logistics-rental-jobs-view-actions {
+  margin-top: 14px;
+}

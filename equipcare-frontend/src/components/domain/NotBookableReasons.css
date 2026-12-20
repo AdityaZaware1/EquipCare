@@ -1,0 +1,12 @@
+/* Reasons why a rental catalog item cannot be booked (NotBookableReasons component). */
+
+.not-bookable-reasons {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: var(--red-600);
+}
+
+.callout .not-bookable-reasons {
+  color: inherit;
+}

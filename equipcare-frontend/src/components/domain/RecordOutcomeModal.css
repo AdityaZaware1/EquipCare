@@ -1,0 +1,6 @@
+/* Record Outcome window (components/domain/RecordOutcomeModal.jsx). */
+
+/* The tabs sit inside the modal body, which already has padding. */
+.record-outcome-tabs {
+  padding: 0;
+}

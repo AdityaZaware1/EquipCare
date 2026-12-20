@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    eureka-server = the "phone book" of our services (port 8761). Phase 8.
+
+    Every service tells Eureka "I am org-service, you can reach me at host:port" when it starts.
+    When inventory-service wants to call org-service, it asks Eureka for the address,
+    so no service needs to know another service's URL any more.
+
+    Dashboard (list of registered services): http://localhost:8761
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.equipcare</groupId>
+        <artifactId>equipcare-backend</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>eureka-server</artifactId>
+    <packaging>jar</packaging>
+    <name>EquipCare Eureka Server</name>
+
+    <dependencies>
+        <!-- Netflix Eureka server (version comes from spring-cloud-dependencies in the parent pom) -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Builds a runnable jar and allows:  mvn spring-boot:run -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

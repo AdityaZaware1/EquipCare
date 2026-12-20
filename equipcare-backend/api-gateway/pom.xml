@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    api-gateway = the single front door of the backend (port 8080).
+
+    React only talks to http://localhost:8080. The gateway looks at the URL and forwards it:
+      /api/auth/**  ->  auth-service (8081)
+      /api/org/**   ->  org-service  (8082)
+
+    CORS (which browser origins may call us) is configured ONLY here.
+
+    Note: the gateway is a "reactive" (WebFlux) app, so it does NOT use common-lib
+    (common-lib is built for normal Spring MVC services).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.equipcare</groupId>
+        <artifactId>equipcare-backend</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>api-gateway</artifactId>
+    <packaging>jar</packaging>
+    <name>EquipCare API Gateway</name>
+
+    <dependencies>
+        <!-- Spring Cloud Gateway (the name of this starter since Spring Cloud 2025.0) -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
+        </dependency>
+
+        <!-- Phase 8: register in Eureka (port 8761) and find the other services by name.
+             Also brings Spring Cloud LoadBalancer, which Feign uses to pick an address. -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency>
+
+        <!-- /actuator/health: a simple "is the gateway up?" URL -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Builds a runnable jar and allows:  mvn spring-boot:run -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

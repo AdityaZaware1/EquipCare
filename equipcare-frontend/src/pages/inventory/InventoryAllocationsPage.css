@@ -1,0 +1,22 @@
+/* Allocation Management page (inventory manager). */
+
+.allocations-status-filter {
+  width: auto;
+  padding: 6px 10px;
+}
+
+/* All drawer content sits in ONE block (same reason as .asset-drawer-content). */
+.allocation-drawer-content {
+  display: grid;
+  gap: 16px;
+}
+
+.allocation-drawer-notes {
+  margin-top: 10px;
+}
+
+.allocation-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    local-db-runner = a DEVELOPER TOOL, not part of the real application.
+
+    It starts a real, temporary PostgreSQL 16 on localhost:5432 (user postgres / password postgres)
+    WITHOUT installing PostgreSQL on Windows. Useful while PostgreSQL is not installed yet.
+
+    Run it:   mvn -pl local-db-runner exec:java      (from the equipcare-backend folder)
+    Stop it:  Ctrl + C
+
+    See local-db-runner/README.md for details.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.equipcare</groupId>
+        <artifactId>equipcare-backend</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>local-db-runner</artifactId>
+    <packaging>jar</packaging>
+    <name>EquipCare Local DB Runner (dev tool)</name>
+
+    <dependencies>
+        <!-- Downloads and starts real PostgreSQL binaries (version 16, see the parent pom) -->
+        <dependency>
+            <groupId>io.zonky.test</groupId>
+            <artifactId>embedded-postgres</artifactId>
+        </dependency>
+
+        <!-- JDBC driver, used to create the "equipcare" database and the schemas -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+        </dependency>
+
+        <!-- Logging output on the console -->
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Lets us start the main class with:  mvn -pl local-db-runner exec:java -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>${exec-maven-plugin.version}</version>
+                <configuration>
+                    <mainClass>com.equipcare.localdb.LocalDatabaseRunner</mainClass>
+                    <!-- Tell the program where this module folder is, so the data goes into ITS target/ folder -->
+                    <systemProperties>
+                        <systemProperty>
+                            <key>localdb.module-folder</key>
+                            <value>${project.basedir}</value>
+                        </systemProperty>
+                    </systemProperties>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,91 @@
+# =====================================================================
+# logistics-service settings (port 8085, database schema "logistics")
+#
+# ${NAME:default} means: use the environment variable NAME if it is set,
+# otherwise use the default after the colon. The defaults are for LOCAL DEVELOPMENT ONLY.
+# =====================================================================
+server:
+  port: 8085
+
+spring:
+  application:
+    name: logistics-service
+
+  # ---- Database connection ----
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/equipcare}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  # ---- JPA / Hibernate: only CHECK that tables match the entities (Flyway creates them) ----
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: logistics
+
+  # ---- Flyway: runs the SQL files to create tables and demo data ----
+  flyway:
+    schemas: logistics
+    default-schema: logistics
+    locations:
+      - classpath:db/migration   # table structure (V1__ ...)
+      - classpath:db/seed        # DEMO DATA for development
+
+# ---- Our own application settings ----
+app:
+  time-zone: Asia/Kolkata
+  jwt:
+    # MUST be the same in every service. Set JWT_SECRET in real environments.
+    secret: ${JWT_SECRET:equipcare-dev-only-secret-change-me-0123456789-abcdefghij}
+    expiration-minutes: 480
+  otp:
+    # Number of digits of the handover OTP.
+    length: 6
+    # Wrong tries allowed before the delivery is locked (the receiver must send a new OTP).
+    max-attempts: 5
+  # ---- Phase 7 ----
+  logistics:
+    # OVERDUE_DELIVERY_CHECK: a delivery is "overdue" this many hours after its expected arrival time.
+    overdue-alert-hours: 4
+  report:
+    # GET /reports/summary?months= : used when months is not given, and the allowed range.
+    default-months: 6
+    min-months: 1
+    max-months: 12
+  # ---- Phase 7: short-lived token of the background jobs (user SYSTEM-SCHEDULER, role ROLE-SYSTEM) ----
+  system-token:
+    expiration-minutes: 5
+  # ---- Phase 7: background jobs (cron = second minute hour day month weekday, in app.time-zone) ----
+  scheduler:
+    # How many runs GET /scheduler/runs returns when ?limit= is not given, and the most it may return.
+    default-run-limit: 10
+    max-run-limit: 100
+    # Hourly: a support ticket for every delivery that is late.
+    overdue-delivery-check:
+      cron: "0 0 * * * *"
+      enabled: true
+
+# ---- Phase 8: Eureka service discovery ----
+# The service registers itself under spring.application.name, and its Feign clients find the
+# other services by name (no URLs here). If Eureka is not up yet, the service keeps running
+# and retries in the background; it registers as soon as Eureka starts.
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    # Ask Eureka for the newest address list every 5 seconds (default 30), so a service
+    # that was just started is found quickly during local development.
+    registry-fetch-interval-seconds: 5
+  instance:
+    # The address other services use to call this one. localhost is right when everything runs on one PC.
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+
+# ---- Health check URL: /actuator/health ----
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

@@ -1,0 +1,25 @@
+/* Delivery tracker (components/domain/DeliveryTracker.jsx). */
+
+.delivery-tracker {
+  display: grid;
+  gap: 12px;
+}
+
+.delivery-tracker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.delivery-tracker-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* The tracker already has its own spacing. */
+.delivery-tracker .timeline-stepper {
+  margin: 0;
+}

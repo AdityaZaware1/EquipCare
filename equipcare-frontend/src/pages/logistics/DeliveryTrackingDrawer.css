@@ -1,0 +1,6 @@
+/* Delivery tracking drawer (logistics). All content sits in ONE block, like .transfer-drawer-content. */
+
+.delivery-drawer-content {
+  display: grid;
+  gap: 16px;
+}

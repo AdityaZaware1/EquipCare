@@ -1,0 +1,71 @@
+/* Browse Equipment page (external renter) and its equipment cards (CatalogItemCard). */
+
+.catalog-card-thumb {
+  margin-bottom: 10px;
+}
+
+.catalog-card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.catalog-card-name {
+  font-size: 15px;
+}
+
+.catalog-card-badges {
+  display: flex;
+  gap: 4px;
+}
+
+.catalog-card-facts {
+  display: grid;
+  gap: 3px;
+}
+
+.catalog-card-rate {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal-700);
+}
+
+.catalog-card-tag {
+  justify-self: start;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  font-size: 11px;
+}
+
+.catalog-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Two buttons side by side; they move onto two lines when the card is narrow. */
+.catalog-card-actions .btn {
+  flex: 1 1 auto;
+}
+
+.catalog-card-main-btn {
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* Card grid + page buttons under it. */
+.renter-catalog-results {
+  display: grid;
+  gap: 16px;
+}
+
+/* The page buttons get their own rounded box (they are not inside a card). */
+.renter-catalog-results .pagination-bar {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}

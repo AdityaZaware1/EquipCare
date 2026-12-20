@@ -1,0 +1,22 @@
+/* Logistics Reports & Analytics page. */
+
+.logistics-reports-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.logistics-reports-months {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.logistics-reports-months select {
+  width: auto;
+  padding: 4px 8px;
+  font-size: 12px;
+}

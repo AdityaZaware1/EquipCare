@@ -1,0 +1,70 @@
+# =====================================================================
+# auth-service settings (port 8081, database schema "auth")
+#
+# ${NAME:default} means: use the environment variable NAME if it is set,
+# otherwise use the default after the colon. The defaults are for LOCAL DEVELOPMENT ONLY.
+# =====================================================================
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+
+  # ---- Database connection ----
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/equipcare}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  # ---- JPA / Hibernate ----
+  jpa:
+    # "validate" = Hibernate only CHECKS that the tables match the entities.
+    # It never creates or changes tables. Flyway does that.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: auth
+
+  # ---- Flyway: runs the SQL files to create tables and demo data ----
+  flyway:
+    schemas: auth
+    default-schema: auth
+    locations:
+      - classpath:db/migration   # table structure (V1__, V2__ ...)
+      - classpath:db/seed        # DEMO DATA for development (users from the prototype)
+
+# ---- Our own application settings ----
+app:
+  time-zone: Asia/Kolkata
+  jwt:
+    # MUST be the same in every service. Set JWT_SECRET in real environments.
+    secret: ${JWT_SECRET:equipcare-dev-only-secret-change-me-0123456789-abcdefghij}
+    expiration-minutes: 480
+  # ---- Phase 7: short-lived token of the background jobs (user SYSTEM-SCHEDULER, role ROLE-SYSTEM) ----
+  system-token:
+    expiration-minutes: 5
+
+# ---- Phase 8: Eureka service discovery ----
+# The service registers itself under spring.application.name, and its Feign clients find the
+# other services by name (no URLs here). If Eureka is not up yet, the service keeps running
+# and retries in the background; it registers as soon as Eureka starts.
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    # Ask Eureka for the newest address list every 5 seconds (default 30), so a service
+    # that was just started is found quickly during local development.
+    registry-fetch-interval-seconds: 5
+  instance:
+    # The address other services use to call this one. localhost is right when everything runs on one PC.
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+
+# ---- Health check URL: /actuator/health ----
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

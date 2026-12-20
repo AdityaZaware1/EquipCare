@@ -1,0 +1,11 @@
+/* Maintenance & Repair Queue page. */
+
+.maintenance-queue-scope {
+  width: auto;
+  padding: 6px 10px;
+}
+
+.maintenance-queue-actions {
+  flex-wrap: wrap;
+  align-items: center;
+}

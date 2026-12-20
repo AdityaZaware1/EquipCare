@@ -1,0 +1,7 @@
+/* "Scheduled Jobs" card on the Admin Dashboard. */
+
+.scheduled-jobs-last-run {
+  display: grid;
+  gap: 3px;
+  max-width: 340px;
+}

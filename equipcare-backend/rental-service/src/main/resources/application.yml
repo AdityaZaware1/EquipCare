@@ -1,0 +1,105 @@
+# =====================================================================
+# rental-service settings (port 8086, database schema "rental")
+#
+# ${NAME:default} means: use the environment variable NAME if it is set,
+# otherwise use the default after the colon. The defaults are for LOCAL DEVELOPMENT ONLY.
+# =====================================================================
+server:
+  port: 8086
+
+spring:
+  application:
+    name: rental-service
+
+  # ---- Database connection ----
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/equipcare}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  # ---- JPA / Hibernate: only CHECK that tables match the entities (Flyway creates them) ----
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: rental
+
+  # ---- Flyway: runs the SQL files to create tables and demo data ----
+  flyway:
+    schemas: rental
+    default-schema: rental
+    locations:
+      - classpath:db/migration   # table structure (V1__ ...)
+      - classpath:db/seed        # DEMO DATA for development
+
+# ---- Our own application settings ----
+app:
+  time-zone: Asia/Kolkata
+  jwt:
+    # MUST be the same in every service. Set JWT_SECRET in real environments.
+    secret: ${JWT_SECRET:equipcare-dev-only-secret-change-me-0123456789-abcdefghij}
+    expiration-minutes: 480
+  rental:
+    # Longest rental one request may ask for (days, start and end day included).
+    max-days: 90
+    # How many PENDING requests one renter may have at the same time.
+    max-pending-per-renter: 5
+    # How many requests the renter dashboard shows in "recent requests".
+    recent-request-limit: 5
+    # ---- Phase 6: logistics job priorities ----
+    # Priority of the delivery job created when a rental is approved.
+    delivery-priority: HIGH
+    # Priority of the pickup job when the renter asks for a return.
+    return-priority: NORMAL
+    # Priority of the pickup job of a recall: CRITICAL / HIGH urgency -> urgent, MEDIUM / LOW -> normal.
+    recall-urgent-priority: URGENT
+    recall-normal-priority: HIGH
+    # ---- Phase 7: RENTAL_DUE_CHECK job ----
+    # The renter is reminded this many days before the end date.
+    due-reminder-days: 1
+    # An ACTIVE rental is returned automatically when its end date is more than this many days ago.
+    auto-return-grace-days: 1
+    # Priority of the pickup job of an automatic (due date) return.
+    auto-return-priority: HIGH
+  # ---- Phase 7: hospital branch report ----
+  report:
+    # Months shown in "monthly revenue" (the current month and the months before it).
+    revenue-months: 6
+    # How many devices "top equipment" lists.
+    top-equipment-limit: 5
+  # ---- Phase 7: short-lived token of the background jobs (user SYSTEM-SCHEDULER, role ROLE-SYSTEM) ----
+  system-token:
+    expiration-minutes: 5
+  # ---- Phase 7: background jobs (cron = second minute hour day month weekday, in app.time-zone) ----
+  scheduler:
+    # How many runs GET /scheduler/runs returns when ?limit= is not given, and the most it may return.
+    default-run-limit: 10
+    max-run-limit: 100
+    # Daily: due-date reminders and automatic returns of overdue rentals.
+    rental-due-check:
+      cron: "0 0 2 * * *"
+      enabled: true
+
+# ---- Phase 8: Eureka service discovery ----
+# The service registers itself under spring.application.name, and its Feign clients find the
+# other services by name (no URLs here). If Eureka is not up yet, the service keeps running
+# and retries in the background; it registers as soon as Eureka starts.
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    # Ask Eureka for the newest address list every 5 seconds (default 30), so a service
+    # that was just started is found quickly during local development.
+    registry-fetch-interval-seconds: 5
+  instance:
+    # The address other services use to call this one. localhost is right when everything runs on one PC.
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+
+# ---- Health check URL: /actuator/health ----
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

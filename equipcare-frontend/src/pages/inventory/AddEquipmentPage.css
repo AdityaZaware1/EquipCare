@@ -1,0 +1,98 @@
+/* Add / Bulk Registration page (ported from EquipCare_Updated/inventory-manager/add-equipment.css). */
+
+.add-equipment-form {
+  display: grid;
+  gap: 16px;
+}
+
+.add-equipment-section {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.add-equipment-section-head {
+  padding: 11px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-equipment-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Round letter (A, B, C ...) in front of each section title. */
+.add-equipment-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--navy-800);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.add-equipment-section-body {
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.add-equipment-prefix-input {
+  width: 120px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.add-equipment-pool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.add-equipment-pool-option {
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+  background: var(--bg-subtle);
+}
+
+.add-equipment-pool-option.selected {
+  border-color: var(--teal-600);
+  background: var(--teal-50);
+}
+
+/* The radio button itself is hidden; the whole card is clickable. */
+.add-equipment-pool-radio {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.add-equipment-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .add-equipment-pool-grid {
+    grid-template-columns: 1fr;
+  }
+}

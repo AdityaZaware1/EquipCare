@@ -1,0 +1,10 @@
+# Maven build output
+target/
+
+# Local secrets / settings
+.env
+
+# IDE files
+.idea/
+*.iml
+.vscode/

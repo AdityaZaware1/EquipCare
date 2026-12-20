@@ -1,0 +1,11 @@
+/* Audit Trail page. */
+
+.audit-logs-summary {
+  max-width: 420px;
+  white-space: normal;
+}
+
+.audit-logs-filter-actions {
+  display: flex;
+  align-items: flex-end;
+}

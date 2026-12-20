@@ -1,0 +1,16 @@
+/* Transfer tracking drawer (components/domain/TransferDetailsDrawer.jsx). */
+
+/* All drawer content sits in ONE block (same reason as .asset-drawer-content). */
+.transfer-drawer-content {
+  display: grid;
+  gap: 16px;
+}
+
+/* The timeline sits directly inside the drawer, which already has spacing. */
+.transfer-drawer-content .timeline-stepper {
+  margin: 0;
+}
+
+.transfer-drawer-notes {
+  margin-top: 10px;
+}

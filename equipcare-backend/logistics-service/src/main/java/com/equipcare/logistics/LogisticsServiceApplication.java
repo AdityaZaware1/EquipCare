@@ -1,0 +1,25 @@
+package com.equipcare.logistics;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
+import org.springframework.cloud.openfeign.EnableFeignClients;
+
+/**
+ * Starts logistics-service (port 8085): rental delivery and return pickup jobs, delivery drivers,
+ * the 5 delivery stages and the OTP handover.
+ *
+ * scanBasePackages: also scan "com.equipcare.common" for the shared GlobalExceptionHandler,
+ * JwtService, SecurityErrorHandlers and Clock. UserDetailsServiceAutoConfiguration is excluded
+ * because we use JWT login only.
+ */
+@SpringBootApplication(
+        scanBasePackages = {"com.equipcare.logistics", "com.equipcare.common"},
+        exclude = UserDetailsServiceAutoConfiguration.class)
+@EnableFeignClients(basePackages = "com.equipcare.logistics.client")
+public class LogisticsServiceApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(LogisticsServiceApplication.class, args);
+    }
+}

@@ -1,0 +1,42 @@
+/* Roles & Permissions page. */
+
+/* Long permission lists wrap instead of making the table very wide. */
+.roles-permissions-cell {
+  max-width: 340px;
+  white-space: normal;
+}
+
+.roles-built-in-tag {
+  margin-left: 6px;
+}
+
+/* Permission checkboxes in the form, in 2 columns. */
+.roles-permission-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.roles-permission-group {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.roles-permission-group legend {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--slate-600);
+  padding: 0 4px;
+}
+
+@media (max-width: 640px) {
+  .roles-permission-groups {
+    grid-template-columns: 1fr;
+  }
+}

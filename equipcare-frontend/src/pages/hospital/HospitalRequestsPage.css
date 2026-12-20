@@ -1,0 +1,19 @@
+/* Internal Sharing Requests page (hospital manager). */
+
+.hospital-requests-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hospital-requests-toolbar select {
+  width: auto;
+  padding: 6px 10px;
+}
+
+/* Transfers created for one request, one per line. */
+.hospital-requests-transfer-list {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}

@@ -1,0 +1,6 @@
+/* Shared by the inventory forms (CategoryForm, ModelForm, ReserveForm). */
+
+/* The category code is always saved in capitals, so show it in capitals while typing. */
+.category-form-code-input {
+  text-transform: uppercase;
+}

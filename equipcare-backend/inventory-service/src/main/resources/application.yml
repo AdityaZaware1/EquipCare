@@ -1,0 +1,114 @@
+# =====================================================================
+# inventory-service settings (port 8083, database schema "inventory")
+#
+# ${NAME:default} means: use the environment variable NAME if it is set,
+# otherwise use the default after the colon. The defaults are for LOCAL DEVELOPMENT ONLY.
+# =====================================================================
+server:
+  port: 8083
+
+spring:
+  application:
+    name: inventory-service
+
+  # ---- Database connection ----
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/equipcare}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  # ---- JPA / Hibernate ----
+  jpa:
+    # "validate" = Hibernate only CHECKS that the tables match the entities.
+    # It never creates or changes tables. Flyway does that.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: inventory
+
+  # ---- Flyway: runs the SQL files to create tables and demo data ----
+  flyway:
+    schemas: inventory
+    default-schema: inventory
+    locations:
+      - classpath:db/migration   # table structure (V1__, V2__ ...)
+      - classpath:db/seed        # DEMO DATA for development (categories, models, assets, reserves)
+
+# ---- Our own application settings ----
+app:
+  time-zone: Asia/Kolkata
+  jwt:
+    # MUST be the same in every service. Set JWT_SECRET in real environments.
+    secret: ${JWT_SECRET:equipcare-dev-only-secret-change-me-0123456789-abcdefghij}
+    expiration-minutes: 480
+  # Currency written on every expense row.
+  currency: INR
+  # Used for calibration alerts when org-service settings cannot be read.
+  calibration-warning-days: 14
+  registration:
+    # Most units that can be registered in one batch.
+    max-batch-size: 100
+    # Warranty end = purchase date + this many days, when the form leaves it empty (about 3 years).
+    default-warranty-days: 1095
+    # Location text used when the form leaves "location" empty.
+    default-hospital-location: Receiving & Clinical Staging
+    default-central-location: Central Storage Hub
+  # ---- Phase 3: equipment requests from hospitals ----
+  request:
+    # "Required by" = today + this many days, when the Hospital Manager leaves it empty.
+    default-required-days: 3
+    # Most units one request may ask for.
+    max-quantity: 20
+  # ---- Phase 3: transfers done by the logistics team ----
+  transfer:
+    # Expected delivery = today + this many days, when neither the Inventory Manager nor the request gives a date.
+    default-eta-days: 2
+    # Vehicle written on a pickup when the logistics user leaves it empty.
+    default-vehicle: MedVan-03 (TS-09-EQ-3310)
+    # Location of received assets = "<hospital code> " + this text, for example "SJSTC Receiving Pool".
+    receiving-location-suffix: Receiving Pool
+    # Location of damaged / rejected assets that go back to the central warehouse.
+    quarantine-location: Central Quarantine Bay
+    # How many transfers the logistics dashboard shows in "recent transfers".
+    recent-transfer-limit: 5
+  # ---- Phase 4: readiness updates from the maintenance and sanitization teams ----
+  readiness:
+    # Used for "next maintenance / calibration date" when neither the asset nor its model has an interval.
+    default-maintenance-interval-days: 90
+    default-calibration-interval-days: 180
+  # ---- Phase 7: short-lived token of the background jobs (user SYSTEM-SCHEDULER, role ROLE-SYSTEM) ----
+  system-token:
+    expiration-minutes: 5
+  # ---- Phase 7: background jobs (cron = second minute hour day month weekday, in app.time-zone) ----
+  scheduler:
+    # How many runs GET /scheduler/runs returns when ?limit= is not given, and the most it may return.
+    default-run-limit: 10
+    max-run-limit: 100
+    # Daily: calibration EXPIRED / DUE_SOON and automatic maintenance + calibration tickets.
+    asset-schedule-check:
+      cron: "0 0 1 * * *"
+      enabled: true
+
+# ---- Phase 8: Eureka service discovery ----
+# The service registers itself under spring.application.name, and its Feign clients find the
+# other services by name (no URLs here). If Eureka is not up yet, the service keeps running
+# and retries in the background; it registers as soon as Eureka starts.
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    # Ask Eureka for the newest address list every 5 seconds (default 30), so a service
+    # that was just started is found quickly during local development.
+    registry-fetch-interval-seconds: 5
+  instance:
+    # The address other services use to call this one. localhost is right when everything runs on one PC.
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+
+# ---- Health check URL: /actuator/health ----
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

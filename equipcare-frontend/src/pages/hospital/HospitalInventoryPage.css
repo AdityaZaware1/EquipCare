@@ -1,0 +1,10 @@
+/* My Hospital Inventory page. */
+
+.hospital-inventory-status-filter {
+  width: auto;
+  padding: 6px 10px;
+}
+
+.hospital-inventory-row-actions {
+  flex-wrap: wrap;
+}

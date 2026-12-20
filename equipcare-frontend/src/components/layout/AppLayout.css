@@ -1,0 +1,13 @@
+/* Small extra styles for the layout. Everything else comes from styles/base.css. */
+
+/* Round avatar showing the first letter of the user's name
+   (the prototype used an image; we will add photos later). */
+.header-avatar-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal-600);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}

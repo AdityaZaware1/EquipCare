@@ -1,0 +1,19 @@
+/* Safety checklist of the inspection form (components/domain/InspectionOutcomeForm.jsx). */
+
+.inspection-checklist {
+  display: grid;
+  gap: 8px;
+}
+
+.inspection-checklist-title {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.inspection-checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 13px;
+}

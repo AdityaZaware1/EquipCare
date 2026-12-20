@@ -1,0 +1,29 @@
+/* Asset details drawer (components/domain/AssetDetailsDrawer.jsx). */
+
+.asset-drawer-section-title {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* All drawer content sits in ONE block. The drawer body has a fixed height, and without this
+   wrapper its grid rows were squeezed so the tab bar collapsed to zero height. */
+.asset-drawer-content {
+  display: grid;
+  gap: 16px;
+}
+
+/* The tabs sit inside the drawer body, which already has padding. */
+.asset-drawer-tabs {
+  padding: 0;
+}
+
+.asset-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.asset-drawer-history-title {
+  font-weight: 700;
+  font-size: 12.5px;
+}

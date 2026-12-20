@@ -1,0 +1,6 @@
+/* Hospital Branches page. */
+
+/* The code is always saved in capitals, so show it in capitals while typing. */
+.hospitals-code-input {
+  text-transform: uppercase;
+}

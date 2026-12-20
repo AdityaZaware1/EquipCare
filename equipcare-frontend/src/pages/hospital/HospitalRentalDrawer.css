@@ -1,0 +1,6 @@
+/* Rental details drawer (hospital manager). All content in ONE block, like .transfer-drawer-content. */
+
+.hospital-rental-drawer-content {
+  display: grid;
+  gap: 16px;
+}

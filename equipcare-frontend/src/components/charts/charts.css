@@ -1,0 +1,13 @@
+/* Text inside the DonutChart ring. The ring itself uses .chart-wrap / .chart-legend from base.css. */
+
+.donut-chart-total {
+  font-size: 22px;
+  font-weight: 800;
+  fill: var(--navy-800);
+}
+
+.donut-chart-caption {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--slate-500);
+}

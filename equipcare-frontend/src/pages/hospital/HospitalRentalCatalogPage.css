@@ -1,0 +1,11 @@
+/* Rental Catalog page (hospital manager). */
+
+.hospital-rental-catalog-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.hospital-rental-catalog-actions {
+  flex-wrap: wrap;
+}

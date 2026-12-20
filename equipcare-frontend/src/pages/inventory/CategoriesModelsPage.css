@@ -1,0 +1,12 @@
+/* Categories & Models page. */
+
+.categories-models-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Space around the "Reserve Protection Rule" note above the reserves table. */
+.categories-models-callout-wrap {
+  padding: 12px 18px;
+}
